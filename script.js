@@ -134,6 +134,10 @@ setTitle();
 
 //När man klickar på "Börja quiz" knappen körs funktionen startQuiz:
 startBtn.addEventListener("click", startQuiz) 
+nextBtn.addEventListener("click", () => {
+    currentQuestionIndex++; //adderar en så att det blir nästa index (nästa fråga i arrayen)
+    nextQuestion();
+})
 
 //En funktion som startar quizet och visar frågorna:
 function startQuiz(){
@@ -172,12 +176,15 @@ function resetState(){
 
 function selectAnswer(e){
     const selectedButton = e.target //targetar knappen som klickas på
-    const correct = selectedButton.dataset.correctAnswer;
 
     Array.from(answerBtns.children).forEach(button => { //behöver göra om svarsalternativ till en array så jag kan använda dem och sedan göra en För varje button.
         setStatusClass(button, button.dataset.correctAnswer);
     }) 
     nextBtn.classList.remove("hide");
+    if (currentQuestionIndex.length > currentQuestionIndex + 1) {
+        startBtn.textContent = "Börja om";
+        startBtn.classList.remove("hide");
+    }
 }
 
 function setStatusClass(element, correct) {
