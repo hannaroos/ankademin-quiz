@@ -117,6 +117,7 @@ const myQuestions = [
     },    
 ]
 
+const title = document.querySelector("#title");
 const startBtn = document.querySelector("#start-btn");
 const nextBtn = document.querySelector("#next-btn");
 const questionContainer = document.querySelector("#question-container");
@@ -125,11 +126,18 @@ const answerBtns = document.querySelector("#answer-btns");
 const btn = document.querySelector(".btn");
 let currentQuestionIndex = 0;
 
+function setTitle() {
+    title.classList.remove("hide");
+}
+
+setTitle();
+
 //När man klickar på "Börja quiz" knappen körs funktionen startQuiz:
 startBtn.addEventListener("click", startQuiz) 
 
 //En funktion som startar quizet och visar frågorna:
 function startQuiz(){
+    title.classList.add("hide");
     startBtn.classList.add("hide"); //När Börja quiz-knappen har klickats på ska knappen försvinna. 
     questionContainer.classList.remove("hide"); //Efteråt ska frågorna visas och eftersom det är en hide-klass redan runt frågorna med display:none ska klassen 
     //försvinna när quizet startas så frågorna kan visas.  
@@ -141,14 +149,14 @@ function nextQuestion(){
     showQuestion([currentQuestionIndex])
 }
 
-function showQuestion(question) {
+function showQuestion() {
     questionElement.textContent = myQuestions[currentQuestionIndex].question;
     for (letter in myQuestions[currentQuestionIndex].answers) { //for in loop går igenom varje egenskap i ett objekt. Svarsalternativen är ett objekt i min array.
         const button = document.createElement("button");
         button.textContent = myQuestions[currentQuestionIndex].answers[letter]; 
         button.classList.add("btn");
-        if (myQuestions[currentQuestionIndex].answers[letter].correctAnswer) {
-            button.dataset.correct = myQuestions[currentQuestionIndex].answers[letter].correctAnswer; //dataset tillåter tillgång till data attributen
+        if (myQuestions[currentQuestionIndex].correctAnswer === letter) {
+            button.dataset.correctAnswer = myQuestions[currentQuestionIndex].correctAnswer; //dataset tillåter tillgång till data attributen            
         }
         button.addEventListener("click", selectAnswer);
         answerBtns.appendChild(button);
@@ -167,39 +175,21 @@ function selectAnswer(e){
     const correct = selectedButton.dataset.correctAnswer;
 
     Array.from(answerBtns.children).forEach(button => { //behöver göra om svarsalternativ till en array så jag kan använda dem och sedan göra en För varje button.
-
+        setStatusClass(button, button.dataset.correctAnswer);
     }) 
-
+    nextBtn.classList.remove("hide");
 }
 
+function setStatusClass(element, correct) {
+    clearStatusClass(element)
+    if (correct) {
+        element.classList.add("correct");
+    } else {
+        element.classList.add("incorrect");
+    }
+}
 
-// function buildQuiz(){
-//     const output = []; //variabeln där frågorna och dess svar kommer ligga i.
-
-//     myQuestions.forEach((currenQuestion, questionNumber) => {
-//         const answer = []; //en variabel som tar emot olika svar. 
-
-//         //och för varje fråga ska det vara
-//         for(letter in currenQuestion.answers){ 
-//             //lägga till radio button i HTML
-//             answer.push(
-//                 `<label>
-//                 <input type="radio" name="question${questionNumber} value="${letter}">
-//                 ${letter} :
-//                 ${currenQuestion.answers[letter]}
-//                 </label>`
-//             );
-//         }
-
-//         //lägg till fråga och dess svar till output
-//         output.push(
-//             `<div class="question"> ${currenQuestion.question}</div>
-//             <div class="answers"> ${answer.join('')}</div>`
-//         );
-//     }
-// );
-// //kombinera output listan till en sträng i HTML och lägg till denpå sidan:
-// quizContainer.innerHTML = output.join('');
-// }
-
-// buildQuiz();
+function clearStatusClass(element) {
+    element.classList.remove("correct");
+    element.classList.remove("incorrect");
+}
