@@ -1,9 +1,6 @@
 //Vill ha quiz frågorna och svaren i JavaScript kod och ha mitt script att automatisk generera quiz appen. 
 //Det blir lättare att ta bort eller redigare frågor då. 
 
-const quizContainer = document.querySelector("#quiz");
-const resultsContainer = document.querySelector("#results");
-const submitBtn = document.querySelector("#submit");
 
 //En array med alla mina frågor (lord of the rings).
 //Nedan är en array med objects(frågor), där varje objekt (fråga) har flera egenskaper (properties).
@@ -120,9 +117,61 @@ const myQuestions = [
     },    
 ]
 
+const startBtn = document.querySelector("#start-btn");
+const nextBtn = document.querySelector("#next-btn");
+const questionContainer = document.querySelector("#question-container");
+const questionElement = document.querySelector("#question");
+const answerBtns = document.querySelector("#answer-btns");
+const btn = document.querySelector(".btn");
+let currentQuestionIndex = 0;
+
+//När man klickar på "Börja quiz" knappen körs funktionen startQuiz:
+startBtn.addEventListener("click", startQuiz) 
+
+//En funktion som startar quizet och visar frågorna:
 function startQuiz(){
+    startBtn.classList.add("hide"); //När Börja quiz-knappen har klickats på ska knappen försvinna. 
+    questionContainer.classList.remove("hide"); //Efteråt ska frågorna visas och eftersom det är en hide-klass redan runt frågorna med display:none ska klassen 
+    //försvinna när quizet startas så frågorna kan visas.  
+    nextQuestion();  
+}
+
+function nextQuestion(){
+    resetState();
+    showQuestion([currentQuestionIndex])
+}
+
+function showQuestion(question) {
+    questionElement.textContent = myQuestions[currentQuestionIndex].question;
+    for (letter in myQuestions[currentQuestionIndex].answers) { //for in loop går igenom varje egenskap i ett objekt. Svarsalternativen är ett objekt i min array.
+        const button = document.createElement("button");
+        button.textContent = myQuestions[currentQuestionIndex].answers[letter]; 
+        button.classList.add("btn");
+        if (myQuestions[currentQuestionIndex].answers[letter].correctAnswer) {
+            button.dataset.correct = myQuestions[currentQuestionIndex].answers[letter].correctAnswer; //dataset tillåter tillgång till data attributen
+        }
+        button.addEventListener("click", selectAnswer);
+        answerBtns.appendChild(button);
+        }         
+}
+
+function resetState(){
+    nextBtn.classList.add("hide");
+    while (answerBtns.firstChild) { //Ny loop, om det finns ett barn (firstChild) i answerBtn vill vi ta bort dem. 
+        answerBtns.removeChild(answerBtns.firstChild);
+    }
+}
+
+function selectAnswer(e){
+    const selectedButton = e.target //targetar knappen som klickas på
+    const correct = selectedButton.dataset.correctAnswer;
+
+    Array.from(answerBtns.children).forEach(button => { //behöver göra om svarsalternativ till en array så jag kan använda dem och sedan göra en För varje button.
+
+    }) 
 
 }
+
 
 // function buildQuiz(){
 //     const output = []; //variabeln där frågorna och dess svar kommer ligga i.
