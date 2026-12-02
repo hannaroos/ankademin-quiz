@@ -1,23 +1,87 @@
 * {
-    margin: 0;
     box-sizing: border-box;
+    /* Ska välja en annan font-familj */
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    width: 100vw; /*Sätter bredden till 100 view width*/
+    height: 100vh; /*Sätter höjden till 100 view height*/
+    justify-content: center;
+    align-items: center;
+    background-color: #ED9677; /*Ska ändra senare så man kan välja ligth vs dark mode*/
 }
 
 .container {
-    width: 90%;
-    max-width: 600px;
-    margin: 100px auto 0;
+    width: 800px;
+    max-width: 80%;
+    border-radius: 10px;
+    background-color: white;
+    padding: 10px;
+    box-shadow: 0 0 10px 5px;    
 }
 
-h1 {
-    padding: 30px 0px;
+.btn-grid {
+    display: grid;
+    grid-template-columns: auto auto; /*definerar antalet kolumner i en grid layout. */
+    gap: 10px;
+    margin: 10px 0;
 }
 
-h2 {
-    padding: 10px 0px;
+.btn {
+    border: 1px solid;
+    border-radius: 5px;
+    border-color: #904B32;
+    background-color: #AE5B3D;
+    color: white;
+    cursor: pointer;
+    padding: 10px;
+    outline: none;
+    font-size: 1rem;
 }
 
-#submit{
+.btn:hover {
+    background-color: #623321;
+}
+
+.btn.correct {
+    background-color: green;
+}
+
+.btn.incorrect {
+    background-color: red;
+}
+
+.controls{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.start-btn{
+   font-size: 1.5rem;
+   font-weight: bold;
+   padding: 15px 20px;
+}
+
+.next-btn{
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 15px 20px;
+}
+
+#question {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.hide {
+    display: none;
+}
+
+/* #submit{
     background-color: white;
     width: 100%;
     border: 1px solid black;
@@ -26,4 +90,4 @@ h2 {
     text-align: left;
     border-radius: 10px;
     cursor: pointer;
-}
+} */

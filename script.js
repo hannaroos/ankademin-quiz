@@ -120,33 +120,37 @@ const myQuestions = [
     },    
 ]
 
-function buildQuiz(){
-    const output = []; //variabeln där frågorna och dess svar kommer ligga i.
+function startQuiz(){
 
-    myQuestions.forEach((currenQuestion, questionNumber) => {
-        const answer = []; //en variabel som tar emot olika svar. 
-
-        //och för varje fråga ska det vara
-        for(letter in currenQuestion.answers){ 
-            //lägga till radio button i HTML
-            answer.push(
-                `<label>
-                <input type="radio" name="question${questionNumber} value="${letter}">
-                ${letter} :
-                ${currenQuestion.answers[letter]}
-                </label>`
-            );
-        }
-
-        //lägg till fråga och dess svar till output
-        output.push(
-            `<div class="question"> ${currenQuestion.question}</div>
-            <div class="answers"> ${answer.join('')}</div>`
-        );
-    }
-);
-//kombinera output listan till en sträng i HTML och lägg till denpå sidan:
-quizContainer.innerHTML = output.join('');
 }
 
-buildQuiz();
+// function buildQuiz(){
+//     const output = []; //variabeln där frågorna och dess svar kommer ligga i.
+
+//     myQuestions.forEach((currenQuestion, questionNumber) => {
+//         const answer = []; //en variabel som tar emot olika svar. 
+
+//         //och för varje fråga ska det vara
+//         for(letter in currenQuestion.answers){ 
+//             //lägga till radio button i HTML
+//             answer.push(
+//                 `<label>
+//                 <input type="radio" name="question${questionNumber} value="${letter}">
+//                 ${letter} :
+//                 ${currenQuestion.answers[letter]}
+//                 </label>`
+//             );
+//         }
+
+//         //lägg till fråga och dess svar till output
+//         output.push(
+//             `<div class="question"> ${currenQuestion.question}</div>
+//             <div class="answers"> ${answer.join('')}</div>`
+//         );
+//     }
+// );
+// //kombinera output listan till en sträng i HTML och lägg till denpå sidan:
+// quizContainer.innerHTML = output.join('');
+// }
+
+// buildQuiz();

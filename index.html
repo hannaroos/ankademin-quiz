@@ -10,12 +10,20 @@
 <body>
 
     <main class="container">
-       <h1>Lord of the rings quiz</h1> 
-            <h2 id="question">Fråga här</h2>
-            <div id="quiz"></div>
-            <button id="submit">Submit</button>
-            <div id="results"></div>
-       </div>
+       <h1 class="hide">Lord of the rings quiz</h1> 
+        <div id="question-container" class="hide"> <!-- Vill kunna dölja den senare, därav hide.  -->
+            <div id="question">Fråga</div>
+            <div id="answer-btns" class="btn-grid">
+                <button class="btn">Svar 1</button>
+                <button class="btn">Svar 2</button>
+                <button class="btn">Svar 3</button>
+                <button class="btn">Svar 4</button>
+            </div>
+       </div> 
+        <div class="controls">
+            <button id="start-btn" class="start-btn btn">Börja här</button>
+            <button id="next-btn" class="next-btn btn hide">Nästa fråga</button>
+        </div>
     </main>
 
     
