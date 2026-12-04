@@ -27,6 +27,12 @@ body {
     text-align: center;
 }
 
+#question-image {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0px;
+}
+
 .btn-grid {
     display: grid;
     grid-template-columns: auto auto; /*definerar antalet kolumner i en grid layout. */
@@ -47,6 +53,10 @@ body {
 }
 
 .btn:hover {
+    background-color: #623321;
+}
+
+.btn.selected{
     background-color: #623321;
 }
 

@@ -28,7 +28,7 @@ const myQuestions = [
         correctAnswer: "B",
     },
     {
-        question: "Fråga 3: Vilka av nedanstående karaktärer är med i the fellowship?",
+        question: "Fråga 3: Vilka tre av nedanstående karaktärer är med i the fellowship?",
         answers: {
             A: "Frodo Baggins",
             B: "Boromir",
@@ -56,7 +56,7 @@ const myQuestions = [
     },
     {
         question: "Fråga 6: Vems flagga tillhör:",
-        //bild
+        image: "images/gondor.png",
         answers: {
             A: "Gondor",
             B: "Rohan",
@@ -122,6 +122,7 @@ const startBtn = document.querySelector("#start-btn");
 const nextBtn = document.querySelector("#next-btn");
 const questionContainer = document.querySelector("#question-container");
 const questionElement = document.querySelector("#question");
+const questionImage = document.querySelector("#question-image");
 const answerBtns = document.querySelector("#answer-btns");
 const btn = document.querySelector(".btn");
 const scoreContainer = document.querySelector("#score-container");
@@ -139,8 +140,11 @@ setTitle();
 //När man klickar på "Börja quiz" knappen körs funktionen startQuiz:
 startBtn.addEventListener("click", startQuiz) 
 nextBtn.addEventListener("click", () => {
-    currentQuestionIndex++; //adderar en så att det blir nästa index (nästa fråga i arrayen)
-    nextQuestion();
+    checkMultipleAnswers();
+    setTimeout(() => {
+        currentQuestionIndex++; //adderar en så att det blir nästa index (nästa fråga i arrayen)
+        nextQuestion();
+    }, 1000);     
 })
 
 //En funktion som startar quizet och visar frågorna:
@@ -161,6 +165,15 @@ function nextQuestion(){
 
 function showQuestion() {
     questionElement.textContent = myQuestions[currentQuestionIndex].question;
+
+    //kontrollerar om frågan har en bild:
+    if (myQuestions[currentQuestionIndex].image) {
+            const img = document.createElement("img");
+            img.src = myQuestions[currentQuestionIndex].image;
+            questionImage.appendChild(img);            
+        }
+
+        //skapar svarsalternativen
     for (letter in myQuestions[currentQuestionIndex].answers) { //for in loop går igenom varje egenskap i ett objekt. Svarsalternativen är ett objekt i min array.
         const button = document.createElement("button");
         button.textContent = myQuestions[currentQuestionIndex].answers[letter]; 
@@ -179,17 +192,24 @@ function showQuestion() {
 
 function resetState(){
     nextBtn.classList.add("hide");
+    //tar bort knapparna
     while (answerBtns.firstChild) { //Ny loop, om det finns ett barn (firstChild) i answerBtn vill vi ta bort dem. 
         answerBtns.removeChild(answerBtns.firstChild);
+    }
+    //tar bort bilderna:
+    while (questionImage.firstChild) {
+        questionImage.removeChild(questionImage.firstChild);
     }
 }
 
 function selectAnswer(e){
     const selectedButton = e.target //targetar knappen som klickas på
+    selectedButton.classList.toggle("selected");
 
-    Array.from(answerBtns.children).forEach(button => { //behöver göra om svarsalternativ till en array så jag kan använda dem och sedan göra en För varje button.
-        setStatusClass(button, button.dataset.correctAnswer);
-    }) 
+    // Array.from(answerBtns.children).forEach(button => { //behöver göra om svarsalternativ till en array så jag kan använda dem och sedan göra en For each button.
+    //     setStatusClass(button, button.dataset.correctAnswer);
+    // }) 
+    
     nextBtn.classList.remove("hide");
     if (myQuestions.length > currentQuestionIndex + 1) {
         nextBtn.classList.remove("hide");
@@ -202,27 +222,10 @@ function selectAnswer(e){
     checkAnswer(selectedButton.dataset.answer);
 }
 
-/*-----------------------------------Testar för att få flervalsfrågor----------------------------------
-function selectAnswer(e){
-    const selectedButton = e.target //targetar knappen som klickas på
-    selectedAnswer++;
-    Array.from(answerBtns.children).forEach(button => { //behöver göra om svarsalternativ till en array så jag kan använda dem och sedan göra en För varje button.
-        if (selectedAnswer === myQuestions[currentQuestionIndex].correctAnswer.length){
-        button.dataset.correctAnswer = myQuestions[currentQuestionIndex].correctAnswer.includes(button.dataset.answer);
-        setStatusClass(button, button.dataset.correctAnswer);
-        nextBtn.classList.remove("hide");
-        }
-    })     
-   
-    if (currentQuestionIndex.length > currentQuestionIndex + 1) {
-        startBtn.textContent = "Börja om";
-        startBtn.classList.remove("hide");
-    }
-} */
-
 function checkAnswer (answer) {
     if (myQuestions[currentQuestionIndex].correctAnswer === answer) {
         score++;
+        console.log(score);
     }
 }
 
@@ -259,3 +262,23 @@ function resetScore(){
     scoreContainer.classList.add("hide");
     resultBtn.textContent = "Visa resultat";
 }
+
+function checkMultipleAnswers() {
+    const answerElements = Array.from(answerBtns.children)
+    //kontrollerar om rätta svaren är från en array:
+    if (Array.isArray(myQuestions[currentQuestionIndex].correctAnswer)) {
+        answerElements.forEach(button => {
+            const selected = button.classList.contains("selected");
+            const correct = myQuestions[currentQuestionIndex].correctAnswer.includes(button.dataset.answer);
+            if (selected && correct) {
+               score++;
+            }
+            setStatusClass(button, correct);
+        });
+    } else {
+        answerElements.forEach(button => {
+            const correct = myQuestions[currentQuestionIndex].correctAnswer.includes(button.dataset.answer);
+            setStatusClass(button, correct);
+        });        
+    }       
+    }
