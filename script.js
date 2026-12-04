@@ -52,6 +52,9 @@ const myQuestions = [
     },
     {
         question: "Fråga 5: Vad heter vän på alviska?",
+        answers: {
+            A: "mellon"  //----------------ska bort vill bara testa quizet först ---------------------
+        },
         correctAnswer: "mellon", //ingen fråga här eftersom jag tänkte det skulle vara frisvar här.
     },
     {
@@ -189,7 +192,9 @@ function selectAnswer(e){
         setStatusClass(button, button.dataset.correctAnswer);
     }) 
     nextBtn.classList.remove("hide");
-    if (currentQuestionIndex.length > currentQuestionIndex + 1) {
+    if (myQuestions.length > currentQuestionIndex + 1) {
+        nextBtn.classList.remove("hide");
+    } else {
         startBtn.textContent = "Börja om";
         startBtn.classList.remove("hide");
     }
