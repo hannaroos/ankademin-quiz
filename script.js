@@ -31,24 +31,21 @@ const myQuestions = [
         question: "Fråga 3: Vilka av nedanstående karaktärer är med i the fellowship?",
         answers: {
             A: "Frodo Baggins",
-            B: "Saradoc Brandybuck",
-            C: "Boromir",
+            B: "Boromir",
+            C: "Saradoc Brandybuck",
             D: "Paladin Took",
             E: "Gandalf",
             F: "Faramir",
         },
-        correctAnswer: ["A", "C", "E"], //eftersom det är flera rätta svar gör jag en array.
+        correctAnswer: ["A", "B", "E"], //eftersom det är flera rätta svar gör jag en array.
     },
     {
-        question: "Fråga 4: Vad heter de tre böckerna i Lord of the rings-triologin?",
+        question: "Fråga 4: Filmen The Return of The King vann alla Oscars som filmen var nominerad till.",
         answers: {
-            A: "The fellowship of the Ring",
-            B: "The lord of the Rings",
-            C: "The two Towers",
-            D: "The Desolation of Smaug",
-            E: "The return of the King",
+            A: "Sant",
+            B: "Falskt",
         },
-        correctAnswer: ["A", "C", "E"],
+        correctAnswer: "A",
     },
     {
         question: "Fråga 5: Vad heter vän på alviska?",
@@ -148,10 +145,12 @@ nextBtn.addEventListener("click", () => {
 
 //En funktion som startar quizet och visar frågorna:
 function startQuiz(){
+    currentQuestionIndex = 0;
     title.classList.add("hide");
     startBtn.classList.add("hide"); //När Börja quiz-knappen har klickats på ska knappen försvinna. 
     questionContainer.classList.remove("hide"); //Efteråt ska frågorna visas och eftersom det är en hide-klass redan runt frågorna med display:none ska klassen 
     //försvinna när quizet startas så frågorna kan visas.  
+    resetScore();
     nextQuestion();  
 }
 
@@ -197,6 +196,8 @@ function selectAnswer(e){
     } else {
         startBtn.textContent = "Börja om";
         startBtn.classList.remove("hide");
+        nextBtn.classList.add("hide");
+        showScore();
     }
     checkAnswer(selectedButton.dataset.answer);
 }
@@ -251,4 +252,10 @@ function showScore(){
            resultBtn.textContent = `Underkänt, du fick ${score} rätt!` 
         }
     });
+}
+
+function resetScore(){
+    score = 0;
+    scoreContainer.classList.add("hide");
+    resultBtn.textContent = "Visa resultat";
 }
