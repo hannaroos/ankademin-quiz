@@ -40,7 +40,7 @@ const myQuestions = [
         correctAnswer: ["A", "C", "E"], //eftersom det är flera rätta svar gör jag en array.
     },
     {
-        question: "Fråga 4: Vad heter de the böckerna i Lord of the rings-triologin?",
+        question: "Fråga 4: Vad heter de tre böckerna i Lord of the rings-triologin?",
         answers: {
             A: "The fellowship of the Ring",
             B: "The lord of the Rings",
@@ -124,7 +124,11 @@ const questionContainer = document.querySelector("#question-container");
 const questionElement = document.querySelector("#question");
 const answerBtns = document.querySelector("#answer-btns");
 const btn = document.querySelector(".btn");
+const scoreContainer = document.querySelector("#score-container");
+const resultBtn = document.querySelector("#result-btn");
 let currentQuestionIndex = 0;
+let selectedAnswer = 0;
+let score = 0;
 
 function setTitle() {
     title.classList.remove("hide");
@@ -159,9 +163,13 @@ function showQuestion() {
         const button = document.createElement("button");
         button.textContent = myQuestions[currentQuestionIndex].answers[letter]; 
         button.classList.add("btn");
+        button.dataset.answer = letter; //sparar informationen
         if (myQuestions[currentQuestionIndex].correctAnswer === letter) {
-            button.dataset.correctAnswer = myQuestions[currentQuestionIndex].correctAnswer; //dataset tillåter tillgång till data attributen            
-        }
+            button.dataset.correctAnswer = myQuestions[currentQuestionIndex].correctAnswer; //dataset tillåter tillgång till data attributen 
+        } else if (myQuestions[currentQuestionIndex].correctAnswer.includes(letter)) { //använder include till de frågor där de rätta svaren är flera och är därför en array
+            button.dataset.correctAnswer = myQuestions[currentQuestionIndex].correctAnswer;
+        };
+
         button.addEventListener("click", selectAnswer);
         answerBtns.appendChild(button);
         }         
@@ -185,6 +193,31 @@ function selectAnswer(e){
         startBtn.textContent = "Börja om";
         startBtn.classList.remove("hide");
     }
+    checkAnswer(selectedButton.dataset.answer);
+}
+
+/*-----------------------------------Testar för att få flervalsfrågor----------------------------------
+function selectAnswer(e){
+    const selectedButton = e.target //targetar knappen som klickas på
+    selectedAnswer++;
+    Array.from(answerBtns.children).forEach(button => { //behöver göra om svarsalternativ till en array så jag kan använda dem och sedan göra en För varje button.
+        if (selectedAnswer === myQuestions[currentQuestionIndex].correctAnswer.length){
+        button.dataset.correctAnswer = myQuestions[currentQuestionIndex].correctAnswer.includes(button.dataset.answer);
+        setStatusClass(button, button.dataset.correctAnswer);
+        nextBtn.classList.remove("hide");
+        }
+    })     
+   
+    if (currentQuestionIndex.length > currentQuestionIndex + 1) {
+        startBtn.textContent = "Börja om";
+        startBtn.classList.remove("hide");
+    }
+} */
+
+function checkAnswer (answer) {
+    if (myQuestions[currentQuestionIndex].correctAnswer === answer) {
+        score++;
+    }
 }
 
 function setStatusClass(element, correct) {
@@ -199,4 +232,18 @@ function setStatusClass(element, correct) {
 function clearStatusClass(element) {
     element.classList.remove("correct");
     element.classList.remove("incorrect");
+}
+
+function showScore(){
+    scoreContainer.classList.remove("hide");
+    
+    resultBtn.addEventListener("click", () => {
+        if (myQuestions.length * 0.75 < score) {
+           resultBtn.textContent = `Riktigt bra jobbat! Du fick ${score} rätt!` 
+        } else if (myQuestions.length * 0.50 <= score){
+            resultBtn.textContent = `Bra! Du fick ${score} rätt!`
+        } else {
+           resultBtn.textContent = `Underkänt, du fick ${score} rätt!` 
+        }
+    });
 }

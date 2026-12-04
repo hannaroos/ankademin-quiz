@@ -23,6 +23,10 @@ body {
     box-shadow: 0 0 10px 5px;    
 }
 
+#title{
+    text-align: center;
+}
+
 .btn-grid {
     display: grid;
     grid-template-columns: auto auto; /*definerar antalet kolumner i en grid layout. */
