@@ -9,6 +9,7 @@
 const myQuestions = [
     {
         question: "Fråga 1: Vem spelar Legolas i filmerna?",
+        image: "images/fellowship.jpg",
         answers: { //nästlat objekt, där jag har ett objekt i ett objekt.
             A: "Rupert Friend",
             B: "Leonardo DiCaprio",
@@ -19,9 +20,10 @@ const myQuestions = [
     },
     {
         question: "Fråga 2: Vad är J.R.R. Tolkiens fulla namn?",
+        image: "images/tolkien.jpg",
         answers: {
             A: "John Robert Raymond Tolkien",
-            B: "John Ronald Reul Tolkien",
+            B: "John Ronald Reuel Tolkien",
             C: "James Richard Russell Tolkien",
             D: "Jacob Roosevelt Rufus Tolkien",
         },
@@ -29,6 +31,7 @@ const myQuestions = [
     },
     {
         question: "Fråga 3: Vilka tre av nedanstående karaktärer är med i the fellowship?",
+        image: "images/characters.jpg",
         answers: {
             A: "Frodo Baggins",
             B: "Boromir",
@@ -41,6 +44,7 @@ const myQuestions = [
     },
     {
         question: "Fråga 4: Filmen The Return of The King vann alla Oscars som filmen var nominerad till.",
+        image: "images/oscars.jpg",
         answers: {
             A: "Sant",
             B: "Falskt",
@@ -49,6 +53,7 @@ const myQuestions = [
     },
     {
         question: "Fråga 5: Vad heter vän på alviska?",
+        image: "images/friend.jpg",
         answers: {
             A: "mellon"  //----------------ska bort vill bara testa quizet först ---------------------
         },
@@ -67,6 +72,7 @@ const myQuestions = [
     },
     {
         question: "Fråga 7: Vem vann tävlingen att döda flest fiender vid Helm's deep?",
+        image: "images/helms.jpg",
         answers: {
             A: "Legolas",
             B: "Gandalf",
@@ -77,16 +83,18 @@ const myQuestions = [
     },
     {
         question: "Fråga 8: Vilket folkslag tillhör Aragorn?",
+        image: "images/aragorn.jpg",
         answers: {
             A: "Dúnedain",
             B: "Rohirrim",
-            C: "Númenoreans",
+            C: "Númenor",
             D: "Haradrim",
         },
         correctAnswer: "A",
     },
     {
         question: "Fråga 9: Vem är huvudfienden i Lord of the Rings?",
+        image: "images/balrog.jpg",
         answers: {
             A: "Saruman",
             B: "Sauron",
@@ -97,6 +105,7 @@ const myQuestions = [
     },
     {
         question: "Fråga 10: Vilken av nedanstående citat är från Gandalf?",
+        image: "images/gandalf.jpg",
         answers: {
             A: "Not all those who wander are lost.",
             B: "Even the smallest person can change the course of the future.",
@@ -107,6 +116,7 @@ const myQuestions = [
     },
     {
         question: "Bonusfråga: Vilken av nedanstående alternativ är Gandalf?",
+        image: "images/maiar.jpg",
         answers: {
             A: "Människa",
             B: "Alv",
