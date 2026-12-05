@@ -205,29 +205,26 @@ function resetState(){
 function selectAnswer(e){
     const selectedButton = e.target //targetar knappen som klickas på
     selectedButton.classList.toggle("selected");
-
-    // Array.from(answerBtns.children).forEach(button => { //behöver göra om svarsalternativ till en array så jag kan använda dem och sedan göra en For each button.
-    //     setStatusClass(button, button.dataset.correctAnswer);
-    // }) 
     
     nextBtn.classList.remove("hide");
     if (myQuestions.length > currentQuestionIndex + 1) {
         nextBtn.classList.remove("hide");
     } else {
+        checkMultipleAnswers();
+        disableAnswerButtons();
         startBtn.textContent = "Börja om";
         startBtn.classList.remove("hide");
         nextBtn.classList.add("hide");
         showScore();
     }
-    checkAnswer(selectedButton.dataset.answer);
 }
 
-function checkAnswer (answer) {
-    if (myQuestions[currentQuestionIndex].correctAnswer === answer) {
-        score++;
-        console.log(score);
-    }
-}
+// function checkAnswer (answer) {
+//     if (myQuestions[currentQuestionIndex].correctAnswer === answer) {
+//         score++;
+//         console.log(score);
+//     }
+// }
 
 function setStatusClass(element, correct) {
     clearStatusClass(element)
@@ -265,20 +262,23 @@ function resetScore(){
 
 function checkMultipleAnswers() {
     const answerElements = Array.from(answerBtns.children)
-    //kontrollerar om rätta svaren är från en array:
-    if (Array.isArray(myQuestions[currentQuestionIndex].correctAnswer)) {
-        answerElements.forEach(button => {
-            const selected = button.classList.contains("selected");
-            const correct = myQuestions[currentQuestionIndex].correctAnswer.includes(button.dataset.answer);
-            if (selected && correct) {
-               score++;
-            }
-            setStatusClass(button, correct);
-        });
-    } else {
-        answerElements.forEach(button => {
-            const correct = myQuestions[currentQuestionIndex].correctAnswer.includes(button.dataset.answer);
-            setStatusClass(button, correct);
-        });        
-    }       
-    }
+
+    answerElements.forEach(button => {
+        const selected = button.classList.contains("selected");
+        const correct = myQuestions[currentQuestionIndex].correctAnswer.includes(button.dataset.answer);
+        setStatusClass(button, correct);
+
+        if (selected && correct) {
+            score++;
+            console.log(score);
+        };
+    });
+}
+
+function disableAnswerButtons() {
+    const answerElements = Array.from(answerBtns.children)
+
+    answerElements.forEach(button => {
+        button.disabled = true;
+    });
+}
