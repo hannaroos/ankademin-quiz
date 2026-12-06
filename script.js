@@ -149,6 +149,13 @@ function setTitle() {
 
 setTitle();
 
+function startingImage() {
+    const image = document.querySelector("img");
+    image.src = "images/shire.jpg";
+}
+
+startingImage();
+
 //Kan ändra till dark mode med knappen:
 function changeToDarkMode(){
     darkModeBtn.addEventListener("click", () => {
