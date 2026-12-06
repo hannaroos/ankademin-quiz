@@ -128,8 +128,10 @@ const myQuestions = [
 ]
 
 const title = document.querySelector("#title");
+const darkModeBtn = document.querySelector("#dark-mode-btn");
 const startBtn = document.querySelector("#start-btn");
 const nextBtn = document.querySelector("#next-btn");
+const mainContainer = document.querySelector(".container");
 const questionContainer = document.querySelector("#question-container");
 const questionElement = document.querySelector("#question");
 const questionImage = document.querySelector("#question-image");
@@ -146,6 +148,16 @@ function setTitle() {
 }
 
 setTitle();
+
+//Kan ändra till dark mode med knappen:
+function changeToDarkMode(){
+    darkModeBtn.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        mainContainer.classList.toggle("dark");
+    });
+}
+
+changeToDarkMode();
 
 //När man klickar på "Börja quiz" knappen körs funktionen startQuiz:
 startBtn.addEventListener("click", startQuiz) 
@@ -256,10 +268,13 @@ function showScore(){
     resultBtn.addEventListener("click", () => {
         if (myQuestions.length * 0.75 < score) {
            resultBtn.textContent = `Riktigt bra jobbat! Du fick ${score} rätt!` 
+           resultBtn.style.backgroundColor = "green";
         } else if (myQuestions.length * 0.50 <= score){
             resultBtn.textContent = `Bra! Du fick ${score} rätt!`
+            resultBtn.style.backgroundColor = "orange";
         } else {
-           resultBtn.textContent = `Underkänt, du fick ${score} rätt!` 
+           resultBtn.textContent = `Underkänt, du fick ${score} rätt!`
+           resultBtn.style.backgroundColor = "red"; 
         }
     });
 }
@@ -267,7 +282,7 @@ function showScore(){
 function resetScore(){
     score = 0;
     scoreContainer.classList.add("hide");
-    resultBtn.textContent = "Visa resultat";
+    resultBtn.textContent = "Se resultat";
 }
 
 function checkMultipleAnswers() {

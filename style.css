@@ -20,7 +20,8 @@ body {
     border-radius: 10px;
     background-color: white;
     padding: 10px;
-    box-shadow: 0 0 10px 5px;    
+    box-shadow: 0 0 10px 5px;  
+    display: grid;  
 }
 
 #title{
@@ -31,6 +32,11 @@ body {
     display: flex;
     justify-content: center;
     padding: 10px 0px;
+}
+
+.dark{
+    background-color: #222;
+    color: white;
 }
 
 .btn-grid {
@@ -54,6 +60,11 @@ body {
 
 .btn:hover {
     background-color: #623321;
+}
+
+#dark-mode-btn {
+    justify-self: end;
+    align-self: start;
 }
 
 .btn.selected{
