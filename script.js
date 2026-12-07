@@ -285,13 +285,13 @@ function showScore(){
     
     resultBtn.addEventListener("click", () => {
         if (myQuestions.length * 0.75 < score) {
-           resultBtn.textContent = `Riktigt bra jobbat! Du fick ${score} rätt!` 
+           resultBtn.textContent = `Riktigt bra jobbat! Du fick ${score} rätt av 13 möjliga!` 
            resultBtn.style.backgroundColor = "green";
         } else if (myQuestions.length * 0.50 <= score){
-            resultBtn.textContent = `Bra! Du fick ${score} rätt!`
+            resultBtn.textContent = `Bra! Du fick ${score} rätt av 13 möjliga!`
             resultBtn.style.backgroundColor = "orange";
         } else {
-           resultBtn.textContent = `Underkänt, du fick ${score} rätt!`
+           resultBtn.textContent = `Underkänt, du fick ${score} rätt av 13 möjliga!`
            resultBtn.style.backgroundColor = "red"; 
         }
     });
@@ -301,6 +301,7 @@ function resetScore(){
     score = 0;
     scoreContainer.classList.add("hide");
     resultBtn.textContent = "Se resultat";
+    resultBtn.style.backgroundColor = "";
 }
 
 function checkMultipleAnswers() {
