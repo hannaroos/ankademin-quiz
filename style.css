@@ -11,11 +11,18 @@ body {
     height: 100vh; /*Sätter höjden till 100 view height*/
     justify-content: center;
     align-items: center;
-    background-color: #ED9677; /*Ska ändra senare så man kan välja ligth vs dark mode*/
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.5)), 
+        url("images/background-1.jpg");
+    background-size: cover;
+    background-position: center;
+    
 }
 
 audio {
-    align-self: flex-end;
+    position: fixed;
+    bottom: 0;
+    right: 0;
 }
 
 .container {
@@ -29,7 +36,12 @@ audio {
 }
 
 #title{
+    font-family: "Cinzel", sans-serif;
+    font-size: 3.5rem;
     text-align: center;
+    background: linear-gradient(to right, #a34a1c, #c99417);
+    background-clip: text;
+    color: transparent;
 }
 
 img {
@@ -57,6 +69,8 @@ img {
 }
 
 .btn {
+    font-family: "Cinzel", sans-serif;
+    font-weight: bold;
     border: 1px solid;
     border-radius: 5px;
     border-color: #904B32;
@@ -108,10 +122,42 @@ img {
 }
 
 #question {
+    font-family: "Cinzel", sans-serif;
     font-size: 1.5rem;
     font-weight: bold;
+    background: linear-gradient(to right, #a34a1c, #c99417);
+    background-clip: text;
+    color: transparent;
+    transform: translateY(-25px);
+    max-width: 75%;
+    margin: 0 auto;
+    
 }
 
 .hide {
     display: none;
+}
+
+#question-container{
+    display: grid;
+}
+
+#question-container.hide {
+    display: none;
+}
+
+#input-answer {
+  font-family: "Cinzel", sans-serif;
+  padding: 10px;
+  font-size: 1rem;
+  justify-self: center;
+  transform: translateY(-30px);
+  border-radius: 5px;
+}
+
+#answer-feedback {
+    font-family: "Cinzel", sans-serif;
+    font-weight: bold;
+    justify-self: center;
+    transform: translateY(-25px);
 }

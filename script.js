@@ -158,7 +158,6 @@ startingImage();
 //Kan ändra till dark mode med knappen:
 function changeToDarkMode(){
     darkModeBtn.addEventListener("click", () => {
-        document.body.classList.toggle("dark");
         mainContainer.classList.toggle("dark");
     });
 }
@@ -347,8 +346,10 @@ function checkTextAnswer(e){
         if (result === correct) {
             score++;
             answerFeedback.textContent = "Rätt svar!"
+            answerFeedback.style.color = "green";
         } else {
             answerFeedback.textContent = `Fel svar! Rätt svar är ${correct}.`
+            answerFeedback.style.color = "red";
         }
         inputAnswer.disabled = true;
         nextBtn.classList.remove("hide");
