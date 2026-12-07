@@ -54,9 +54,6 @@ const myQuestions = [
     {
         question: "Fråga 5: Vad heter vän på alviska?",
         image: "images/friend.jpg",
-        answers: {
-            A: "mellon"  //----------------ska bort vill bara testa quizet först ---------------------
-        },
         correctAnswer: "mellon", //ingen fråga här eftersom jag tänkte det skulle vara frisvar här.
     },
     {
@@ -128,6 +125,7 @@ const myQuestions = [
 ]
 
 const title = document.querySelector("#title");
+const image = document.querySelector("img");
 const darkModeBtn = document.querySelector("#dark-mode-btn");
 const startBtn = document.querySelector("#start-btn");
 const nextBtn = document.querySelector("#next-btn");
@@ -139,6 +137,8 @@ const answerBtns = document.querySelector("#answer-btns");
 const btn = document.querySelector(".btn");
 const scoreContainer = document.querySelector("#score-container");
 const resultBtn = document.querySelector("#result-btn");
+const inputAnswer = document.querySelector("#input-answer");
+const answerFeedback = document.querySelector("#answer-feedback");
 let currentQuestionIndex = 0;
 let selectedAnswer = 0;
 let score = 0;
@@ -150,7 +150,6 @@ function setTitle() {
 setTitle();
 
 function startingImage() {
-    const image = document.querySelector("img");
     image.src = "images/shire.jpg";
 }
 
@@ -169,7 +168,9 @@ changeToDarkMode();
 //När man klickar på "Börja quiz" knappen körs funktionen startQuiz:
 startBtn.addEventListener("click", startQuiz) 
 nextBtn.addEventListener("click", () => {
-    checkMultipleAnswers();
+    if (currentQuestionIndex !==4) {
+        checkMultipleAnswers();
+    }
     setTimeout(() => {
         currentQuestionIndex++; //adderar en så att det blir nästa index (nästa fråga i arrayen)
         nextQuestion();
@@ -180,6 +181,7 @@ nextBtn.addEventListener("click", () => {
 function startQuiz(){
     currentQuestionIndex = 0;
     title.classList.add("hide");
+    image.classList.add("hide");
     startBtn.classList.add("hide"); //När Börja quiz-knappen har klickats på ska knappen försvinna. 
     questionContainer.classList.remove("hide"); //Efteråt ska frågorna visas och eftersom det är en hide-klass redan runt frågorna med display:none ska klassen 
     //försvinna när quizet startas så frågorna kan visas.  
@@ -202,7 +204,11 @@ function showQuestion() {
             questionImage.appendChild(img);            
         }
 
-        //skapar svarsalternativen
+    //kontrollerar om frågan innehåller fritextsvar:
+    if (currentQuestionIndex === 4) {
+        showTextAnswer();
+    } else {
+    //Skapar svarsalternativen för alla andra frågor:
     for (letter in myQuestions[currentQuestionIndex].answers) { //for in loop går igenom varje egenskap i ett objekt. Svarsalternativen är ett objekt i min array.
         const button = document.createElement("button");
         button.textContent = myQuestions[currentQuestionIndex].answers[letter]; 
@@ -216,7 +222,8 @@ function showQuestion() {
 
         button.addEventListener("click", selectAnswer);
         answerBtns.appendChild(button);
-        }         
+    }  
+    }               
 }
 
 function resetState(){
@@ -229,6 +236,11 @@ function resetState(){
     while (questionImage.firstChild) {
         questionImage.removeChild(questionImage.firstChild);
     }
+
+    inputAnswer.classList.add("hide");
+    inputAnswer.disabled = false;
+    inputAnswer.value = "";
+    answerFeedback.textContent = "";
 }
 
 function selectAnswer(e){
@@ -302,7 +314,6 @@ function checkMultipleAnswers() {
 
         if (selected && correct) {
             score++;
-            console.log(score);
         };
     });
 }
@@ -314,3 +325,35 @@ function disableAnswerButtons() {
         button.disabled = true;
     });
 }
+
+
+function showTextAnswer() {
+    inputAnswer.classList.remove("hide");    
+}
+
+function checkTextAnswer(e){   
+
+    //kontrollerar att om det inte handlar om fråga 5 ska koden inte köras:
+    if (currentQuestionIndex !==4) {
+        return;
+    }
+
+    if (e.key === "Enter") {
+        e.preventDefault();
+        const correct = myQuestions[currentQuestionIndex].correctAnswer;
+        let text = inputAnswer.value.trim();
+        let result = text.toLowerCase();
+                
+        if (result === correct) {
+            score++;
+            answerFeedback.textContent = "Rätt svar!"
+        } else {
+            answerFeedback.textContent = `Fel svar! Rätt svar är ${correct}.`
+        }
+        inputAnswer.disabled = true;
+        nextBtn.classList.remove("hide");
+    }
+}
+
+inputAnswer.addEventListener("keydown", checkTextAnswer);
+
