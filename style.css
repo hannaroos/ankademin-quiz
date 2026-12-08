@@ -178,6 +178,7 @@ img {
     audio{
         position: static;
         align-self: flex-end;
+        padding-top: 20px;
     }
 
     .container {
