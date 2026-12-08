@@ -4,8 +4,9 @@
 
 //En array med alla mina frågor (lord of the rings).
 //Nedan är en array med objects(frågor), där varje objekt (fråga) har flera egenskaper (properties).
-//Egenskapen answer har ett objekt och dessa objekt innehåller i sin tur fyra egenskaper (svarsalternativ).
+//Egenskapen answers innehåller ett objekt med svarsalternativen.
 
+//---------------------------------1. Frågedata ------------------------------
 const myQuestions = [
     {
         question: "Fråga 1: Vem spelar Legolas i filmerna?",
@@ -30,7 +31,7 @@ const myQuestions = [
         correctAnswer: "B",
     },
     {
-        question: "Fråga 3: Vilka tre av nedanstående karaktärer är med i the fellowship?",
+        question: "Fråga 3: Vilka tre av nedanstående karaktärer är med i the Fellowship?",
         image: "images/characters.jpg",
         answers: {
             A: "Frodo Baggins",
@@ -43,7 +44,7 @@ const myQuestions = [
         correctAnswer: ["A", "B", "E"], //eftersom det är flera rätta svar gör jag en array.
     },
     {
-        question: "Fråga 4: Filmen The Return of The King vann alla Oscars som filmen var nominerad till.",
+        question: "Fråga 4: Filmen The Return of the King vann alla Oscars som filmen var nominerad till.",
         image: "images/oscars.jpg",
         answers: {
             A: "Sant",
@@ -57,7 +58,7 @@ const myQuestions = [
         correctAnswer: "mellon", //ingen fråga här eftersom jag tänkte det skulle vara frisvar här.
     },
     {
-        question: "Fråga 6: Vems flagga tillhör:",
+        question: "Fråga 6: Vilka flagga är detta:",
         image: "images/gondor.png",
         answers: {
             A: "Gondor",
@@ -68,7 +69,7 @@ const myQuestions = [
         correctAnswer: "A",
     },
     {
-        question: "Fråga 7: Vem vann tävlingen att döda flest fiender vid Helm's deep?",
+        question: "Fråga 7: Vem vann tävlingen att döda flest fiender vid Helm's Deep?",
         image: "images/helms.jpg",
         answers: {
             A: "Legolas",
@@ -101,7 +102,7 @@ const myQuestions = [
         correctAnswer: "B",
     },
     {
-        question: "Fråga 10: Vilken av nedanstående citat är från Gandalf?",
+        question: "Fråga 10: Vilket av nedanstående citat är från Gandalf?",
         image: "images/gandalf.jpg",
         answers: {
             A: "Not all those who wander are lost.",
@@ -112,7 +113,7 @@ const myQuestions = [
         correctAnswer: "D",
     },
     {
-        question: "Bonusfråga: Vilken av nedanstående alternativ är Gandalf?",
+        question: "Bonusfråga: Vilket av nedanstående alternativ är Gandalf?",
         image: "images/maiar.jpg",
         answers: {
             A: "Människa",
@@ -124,6 +125,8 @@ const myQuestions = [
     },    
 ]
 
+//---------------------------------2. DOM-element ------------------------------
+
 const title = document.querySelector("#title");
 const image = document.querySelector("img");
 const darkModeBtn = document.querySelector("#dark-mode-btn");
@@ -134,14 +137,18 @@ const questionContainer = document.querySelector("#question-container");
 const questionElement = document.querySelector("#question");
 const questionImage = document.querySelector("#question-image");
 const answerBtns = document.querySelector("#answer-btns");
-const btn = document.querySelector(".btn");
 const scoreContainer = document.querySelector("#score-container");
 const resultBtn = document.querySelector("#result-btn");
 const inputAnswer = document.querySelector("#input-answer");
 const answerFeedback = document.querySelector("#answer-feedback");
+
+//---------------------------------3. Globala variabler ------------------------------
+
+const maxScore = 13;
 let currentQuestionIndex = 0;
-let selectedAnswer = 0;
 let score = 0;
+
+//---------------------------------4. Initiering ------------------------------
 
 function setTitle() {
     title.classList.remove("hide");
@@ -166,9 +173,13 @@ changeToDarkMode();
 
 //När man klickar på "Börja quiz" knappen körs funktionen startQuiz:
 startBtn.addEventListener("click", startQuiz) 
+
+//När man klickar på nästa fråga:
 nextBtn.addEventListener("click", () => {
+    nextBtn.disabled = true;
+
     if (currentQuestionIndex !==4) {
-        checkMultipleAnswers();
+        checkAnswers();
     }
     setTimeout(() => {
         currentQuestionIndex++; //adderar en så att det blir nästa index (nästa fråga i arrayen)
@@ -176,9 +187,11 @@ nextBtn.addEventListener("click", () => {
     }, 1000);     
 })
 
+//---------------------------------5. Starta och navigera i quizet ------------------------------
+
 //En funktion som startar quizet och visar frågorna:
 function startQuiz(){
-    currentQuestionIndex = 0;
+    currentQuestionIndex = 0; //Återställer dess värde för när quizet börjas om, därav viktig att ha här.
     title.classList.add("hide");
     image.classList.add("hide");
     startBtn.classList.add("hide"); //När Börja quiz-knappen har klickats på ska knappen försvinna. 
@@ -189,41 +202,56 @@ function startQuiz(){
 }
 
 function nextQuestion(){
+    nextBtn.disabled = false;
     resetState();
-    showQuestion([currentQuestionIndex])
+    showQuestion(); //hämtar och visar rätt fråga från min array. 
 }
 
+//---------------------------------6. Visa frågor och svarsalternativ ------------------------------
+
 function showQuestion() {
-    questionElement.textContent = myQuestions[currentQuestionIndex].question;
+    const currentQuestion = myQuestions[currentQuestionIndex];
+
+    questionElement.textContent = currentQuestion.question; //hämtar question från det aktuella frågeobjektet.
 
     //kontrollerar om frågan har en bild:
-    if (myQuestions[currentQuestionIndex].image) {
-            const img = document.createElement("img");
-            img.src = myQuestions[currentQuestionIndex].image;
-            questionImage.appendChild(img);            
-        }
+    if (currentQuestion.image) {
+        const img = document.createElement("img");
+        img.src = currentQuestion.image; //anger bildens sökväg, hämtar det från frågeobjektets image. 
+        questionImage.appendChild(img); //lägger till bildelementet som ett barn till questionImage.             
+    }
 
     //kontrollerar om frågan innehåller fritextsvar:
     if (currentQuestionIndex === 4) {
         showTextAnswer();
     } else {
-    //Skapar svarsalternativen för alla andra frågor:
-    for (letter in myQuestions[currentQuestionIndex].answers) { //for in loop går igenom varje egenskap i ett objekt. Svarsalternativen är ett objekt i min array.
-        const button = document.createElement("button");
-        button.textContent = myQuestions[currentQuestionIndex].answers[letter]; 
-        button.classList.add("btn");
-        button.dataset.answer = letter; //sparar informationen
-        if (myQuestions[currentQuestionIndex].correctAnswer === letter) {
-            button.dataset.correctAnswer = myQuestions[currentQuestionIndex].correctAnswer; //dataset tillåter tillgång till data attributen 
-        } else if (myQuestions[currentQuestionIndex].correctAnswer.includes(letter)) { //använder include till de frågor där de rätta svaren är flera och är därför en array
-            button.dataset.correctAnswer = myQuestions[currentQuestionIndex].correctAnswer;
-        };
+        //Skapar svarsalternativen för alla andra frågor.
+        //Använder in for ... in loop som är en loop som går igenom egenskaperna (keys) i ett objekt:
+        for (const letter in currentQuestion.answers) { //loopen går igenom varje egenskap i mitt objekt (svarsalternativen) och tilldelar letter värdet av varje bokstav, en i taget (A, B, C, D).
+            const button = document.createElement("button");
+            button.textContent = currentQuestion.answers[letter]; //hämtar svarstexten från mitt objekt med hjälp av letter (A, B, C, D) så att varje knapp får ett eget svarsalternativ istället för hela objektet. 
+            button.classList.add("btn");
+            //dataset gör det möjligt att spara egen information direkt på ett HTML-element genom JavaScript:
+            button.dataset.answer = letter; //Sparar bokstaven för svarsalternativet som ett data-attribut på knappen så att jag kan komma åt informationen senare. Data-attribut låter mig spara information på HTML sin jag sedan kan använda i min kod.
+            
+            //Efter att ha sparat letter med dataset vill jag koppla informationen om rätt svar till själva knappen. Detta sker på två sätt.
+            //1. Kontrollerar att correctAnswer är samma som letter, gäller för frågor med ett rätt svar.
+            //2. Använder include till de frågor där de rätta svaren är flera och är därför en array, kontrollerar om correctAnswer innehåller letter.
+            if (currentQuestion.correctAnswer === letter || currentQuestion.correctAnswer.includes(letter)) {
+                button.dataset.correctAnswer = currentQuestion.correctAnswer; //sparar informationen om vilket svar som är rätt direkt på knappen.
+            }           
 
-        button.addEventListener("click", selectAnswer);
-        answerBtns.appendChild(button);
-    }  
+            button.addEventListener("click", selectAnswer);
+            answerBtns.appendChild(button);
+        }  
     }               
 }
+
+function showTextAnswer() {
+    inputAnswer.classList.remove("hide");    
+}
+
+//---------------------------------7. Återställ quizet ------------------------------
 
 function resetState(){
     nextBtn.classList.add("hide");
@@ -232,7 +260,7 @@ function resetState(){
         answerBtns.removeChild(answerBtns.firstChild);
     }
     //tar bort bilderna:
-    while (questionImage.firstChild) {
+    if (questionImage.firstChild) {
         questionImage.removeChild(questionImage.firstChild);
     }
 
@@ -242,61 +270,7 @@ function resetState(){
     answerFeedback.textContent = "";
 }
 
-function selectAnswer(e){
-    const selectedButton = e.target //targetar knappen som klickas på
-    selectedButton.classList.toggle("selected");
-    
-    nextBtn.classList.remove("hide");
-    if (myQuestions.length > currentQuestionIndex + 1) {
-        nextBtn.classList.remove("hide");
-    } else {
-        checkMultipleAnswers();
-        disableAnswerButtons();
-        startBtn.textContent = "Börja om";
-        startBtn.classList.remove("hide");
-        nextBtn.classList.add("hide");
-        showScore();
-    }
-}
-
-// function checkAnswer (answer) {
-//     if (myQuestions[currentQuestionIndex].correctAnswer === answer) {
-//         score++;
-//         console.log(score);
-//     }
-// }
-
-function setStatusClass(element, correct) {
-    clearStatusClass(element)
-    if (correct) {
-        element.classList.add("correct");
-    } else {
-        element.classList.add("incorrect");
-    }
-}
-
-function clearStatusClass(element) {
-    element.classList.remove("correct");
-    element.classList.remove("incorrect");
-}
-
-function showScore(){
-    scoreContainer.classList.remove("hide");
-    
-    resultBtn.addEventListener("click", () => {
-        if (myQuestions.length * 0.75 < score) {
-           resultBtn.textContent = `Riktigt bra jobbat! Du fick ${score} rätt av 13 möjliga!` 
-           resultBtn.style.backgroundColor = "green";
-        } else if (myQuestions.length * 0.50 <= score){
-            resultBtn.textContent = `Bra! Du fick ${score} rätt av 13 möjliga!`
-            resultBtn.style.backgroundColor = "orange";
-        } else {
-           resultBtn.textContent = `Underkänt, du fick ${score} rätt av 13 möjliga!`
-           resultBtn.style.backgroundColor = "red"; 
-        }
-    });
-}
-
+// Funktionen återställer poängen till 0, döljer scorecontainern och återställer resultatknappens färg inför ett nytt quiz:
 function resetScore(){
     score = 0;
     scoreContainer.classList.add("hide");
@@ -304,33 +278,45 @@ function resetScore(){
     resultBtn.style.backgroundColor = "";
 }
 
-function checkMultipleAnswers() {
-    const answerElements = Array.from(answerBtns.children)
+//---------------------------------8. Hantera och kontrollera svar ------------------------------
 
+function selectAnswer(e){
+    const selectedButton = e.target //targetar knappen som klickas på
+    selectedButton.classList.toggle("selected");
+
+    
+    if (myQuestions.length > currentQuestionIndex + 1) {
+        nextBtn.classList.remove("hide");
+    } else {
+        disableAnswerButtons();
+        checkAnswers();
+        startBtn.textContent = "Börja om";
+        startBtn.classList.remove("hide");
+        scoreContainer.classList.remove("hide");
+    }
+}
+
+//Kontrollerar användarens valda svar mot de korrekta svaren.
+function checkAnswers() {
+    const answerElements = getAnswerElements();
+
+    // Kontrollerar för varje knapp om den är vald (selected) och om svaret är korrekt (correct) genom att jämföra med rätt svar i frågearrayen.
     answerElements.forEach(button => {
-        const selected = button.classList.contains("selected");
-        const correct = myQuestions[currentQuestionIndex].correctAnswer.includes(button.dataset.answer);
+        const selected = button.classList.contains("selected"); //kontrollerar nedan om knappen har klassen Selected
+        const correct = myQuestions[currentQuestionIndex].correctAnswer.includes(button.dataset.answer); //jämför knappens dataset.answer med korrekta svaret som hämtas från min array för den aktuella frågan
         setStatusClass(button, correct);
 
+        // Kontrollerar om användaren har valt rätt svar och lägger i så fall till poäng i quizet:
         if (selected && correct) {
             score++;
         };
     });
 }
 
-function disableAnswerButtons() {
-    const answerElements = Array.from(answerBtns.children)
-
-    answerElements.forEach(button => {
-        button.disabled = true;
-    });
-}
-
-
-function showTextAnswer() {
-    inputAnswer.classList.remove("hide");    
-}
-
+// Funktionen kontrollerar användarens fritextsvar på fråga 5.
+// Svaret jämförs med det korrekta svaret utan att ta hänsyn till stora och små bokstäver.
+// Beroende på om svaret är rätt eller fel visas feedback och poängen uppdateras.
+// Slutligen inaktiveras textfältet och nästa-knappen visas igen.
 function checkTextAnswer(e){   
 
     //kontrollerar att om det inte handlar om fråga 5 ska koden inte köras:
@@ -341,21 +327,88 @@ function checkTextAnswer(e){
     if (e.key === "Enter") {
         e.preventDefault();
         const correct = myQuestions[currentQuestionIndex].correctAnswer;
-        let text = inputAnswer.value.trim();
-        let result = text.toLowerCase();
+        let result = inputAnswer.value.trim().toLowerCase();
+        let resultMessage = "";
+        let resultColor = "";
                 
         if (result === correct) {
             score++;
-            answerFeedback.textContent = "Rätt svar!"
-            answerFeedback.style.color = "green";
+            resultMessage = "Rätt svar!"
+            resultColor = "green";
         } else {
-            answerFeedback.textContent = `Fel svar! Rätt svar är ${correct}.`
-            answerFeedback.style.color = "red";
+            resultMessage = `Fel svar! Rätt svar är ${correct}.`
+            resultColor = "red";
         }
+        answerFeedback.textContent = resultMessage;
+        answerFeedback.style.color = resultColor;
         inputAnswer.disabled = true;
         nextBtn.classList.remove("hide");
     }
 }
 
+// Lyssnar efter tangenttryckningar i textfältet och kör checkTextAnswer när användaren trycker på en tangent.
 inputAnswer.addEventListener("keydown", checkTextAnswer);
+
+//---------------------------------9. Hjälpfunktioner ------------------------------
+
+//hämtar knapparna och returnerar dem som en array
+function getAnswerElements() {
+    const answerElements = Array.from(answerBtns.children)
+    return answerElements;
+}
+
+// Funktionen loopar igenom alla svarsknappar och inaktiverar dem så att användaren inte kan ändra sina svar.
+// Använder samma array från getAnswerElements för att inaktivera knapparna. 
+function disableAnswerButtons() {
+    const answerElements = getAnswerElements();
+
+    answerElements.forEach(button => {
+        button.disabled = true;
+    });
+}
+
+// Funktionen återställer först eventuell tidigare status och ändrar sedan utseendet på elementet(knapparna) beroende på om svaret är rätt eller fel.
+function setStatusClass(button, correct) {
+    clearStatusClass(button)
+    if (correct) {
+        button.classList.add("correct");
+    } else {
+        button.classList.add("incorrect");
+    }
+}
+
+function clearStatusClass(button) {
+    button.classList.remove("correct");
+    button.classList.remove("incorrect");
+}
+
+//---------------------------------10. Visa resultat ------------------------------
+
+// Funktionen visar resultatet genom att ta bort hide-klassen från resultatelementet.
+// När användaren klickar på resultatknappen visas en text som anpassas efter hur många poäng användaren fått.
+function showScore(){
+    scoreContainer.classList.remove("hide");
+
+    const scoreMessage = `Du fick ${score} rätt av ${maxScore} möjliga!`;
+    let resultMessage = "";
+
+    if (maxScore * 0.75 < score) {
+           resultMessage = `Riktigt bra jobbat! ` 
+           resultBtn.style.backgroundColor = "green";
+        } else if (maxScore * 0.50 <= score){
+            resultMessage = `Bra! `
+            resultBtn.style.backgroundColor = "orange";
+        } else {
+           resultMessage = `Underkänt, `
+           resultBtn.style.backgroundColor = "red"; 
+        }
+        resultBtn.textContent = resultMessage + scoreMessage;
+}
+
+resultBtn.addEventListener("click", showScore);
+
+
+
+
+
 

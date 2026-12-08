@@ -86,6 +86,10 @@ img {
     background-color: #623321;
 }
 
+#result-btn {
+    margin-top: 10px;
+}
+
 #dark-mode-btn {
     justify-self: end;
     align-self: start;
@@ -184,6 +188,7 @@ img {
     .container {
         width: 95%;
         max-width: 95%;
+        margin-top: 20px;
     }
 
     #title {
