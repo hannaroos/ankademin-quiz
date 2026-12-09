@@ -26,7 +26,7 @@ audio {
 }
 
 .container {
-    width: 1000px;
+    width: 900px;
     max-width: 80%;
     border-radius: 10px;
     background-color: white;
@@ -47,6 +47,7 @@ audio {
 img {
     justify-self: center;
     padding-bottom: 20px;
+    max-height: 90%;
     
 }
 
@@ -166,9 +167,55 @@ img {
     transform: translateY(-25px);
 }
 
-/* Media queries - mobil */
+/* Media query medium */
+@media screen and (max-width: 1550px) {
+    
+    body {
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)),
+            url("images/background-1.jpg");
+    }
+    #title {
+        font-size: 2.5rem;
+    }
 
-@media (max-width: 500px) {
+    img {
+        max-height: 90%;
+    }
+
+    #question-image {
+        padding: 0;
+    }
+
+    #question-image img {
+        max-width: 100%;
+        max-height: 350px;
+    }
+
+    .container > img {
+        padding-bottom: 0;
+    }
+
+    .start-btn, .next-btn {
+        font-size: 1rem;
+        padding: 12px 15px;
+    }
+
+     .btn {
+        font-size: 1rem;
+    }
+
+     #question {
+        max-width: 95%;
+        font-size: 1.5rem;
+        transform: none;
+    }
+
+}
+
+/* Media query - mobil */
+
+@media screen and (max-width: 500px) {
     body {
         display: flex;
         flex-direction: column;
