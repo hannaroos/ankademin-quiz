@@ -150,17 +150,8 @@ let score = 0;
 
 //---------------------------------4. Initiering ------------------------------
 
-function setTitle() {
-    title.classList.remove("hide");
-}
-
-setTitle();
-
-function startingImage() {
-    image.src = "images/shire.jpg";
-}
-
-startingImage();
+title.classList.remove("hide");
+image.src = "images/shire.jpg";
 
 //Kan ändra till dark mode med knappen:
 function changeToDarkMode(){
@@ -281,10 +272,19 @@ function resetScore(){
 //---------------------------------8. Hantera och kontrollera svar ------------------------------
 
 function selectAnswer(e){
+    const answerElements = getAnswerElements();
     const selectedButton = e.target //targetar knappen som klickas på
-    selectedButton.classList.toggle("selected");
 
-    
+
+    if(currentQuestionIndex === 2){
+        selectedButton.classList.toggle("selected");
+    } else {
+        answerElements.forEach(button => {
+            button.classList.remove("selected")
+        })
+        selectedButton.classList.add("selected");
+    }
+
     if (myQuestions.length > currentQuestionIndex + 1) {
         nextBtn.classList.remove("hide");
     } else {
@@ -309,6 +309,7 @@ function checkAnswers() {
         // Kontrollerar om användaren har valt rätt svar och lägger i så fall till poäng i quizet:
         if (selected && correct) {
             score++;
+            console.log(score);
         };
     });
 }
