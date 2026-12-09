@@ -7,13 +7,15 @@ body {
     padding: 0;
     margin: 0;
     display: flex;
-    width: 100vw; /*Sätter bredden till 100 view width*/
-    height: 100vh; /*Sätter höjden till 100 view height*/
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     justify-content: center;
     align-items: center;
-    background-image: 
-        linear-gradient(rgba(0, 0, 0, 0.5)), 
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5)),
         url("images/background-1.jpg");
+    background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
     
@@ -220,8 +222,10 @@ img {
         display: flex;
         flex-direction: column;
         height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
         padding: 20px; 
-        background-size: auto;
+        background-size: cover;
         background-repeat: no-repeat;
     }
 
