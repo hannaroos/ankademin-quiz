@@ -20,7 +20,7 @@ const myQuestions = [
         correctAnswer: "C",
     },
     {
-        question: "Fråga 2: Vad är J.R.R. Tolkiens fulla namn?",
+        question: "Fråga 2: Vad är J.R.R. Tolkiens fullständiga namn?",
         image: "images/tolkien.jpg",
         answers: {
             A: "John Robert Raymond Tolkien",
@@ -232,7 +232,7 @@ function showQuestion() {
             button.textContent = currentQuestion.answers[letter]; //hämtar svarstexten från mitt objekt med hjälp av letter (A, B, C, D) så att varje knapp får ett eget svarsalternativ istället för hela objektet. 
             button.classList.add("btn");
             //dataset gör det möjligt att spara egen information direkt på ett HTML-element genom JavaScript:
-            button.dataset.answer = letter; //Sparar bokstaven för svarsalternativet som ett data-attribut på knappen så att jag kan komma åt informationen senare. Data-attribut låter mig spara information på HTML sin jag sedan kan använda i min kod.
+            button.dataset.answer = letter; //Sparar bokstaven för svarsalternativet som ett data-attribut på knappen så att jag kan komma åt informationen senare. Data-attribut låter mig spara information på HTML som jag sedan kan använda i min kod.
             
             //Efter att ha sparat letter med dataset vill jag koppla informationen om rätt svar till själva knappen. Detta sker på två sätt.
             //1. Kontrollerar att correctAnswer är samma som letter, gäller för frågor med ett rätt svar.
