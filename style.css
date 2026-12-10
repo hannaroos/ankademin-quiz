@@ -29,7 +29,9 @@ audio {
 
 .container {
     width: 900px;
+    height: 870px;
     max-width: 80%;
+    max-height: 90%;
     border-radius: 10px;
     background-color: white;
     padding: 10px;
@@ -57,6 +59,7 @@ img {
     display: flex;
     justify-content: center;
     padding: 10px 0px;
+    max-height: 500px;
 }
 
 .dark{
@@ -141,7 +144,7 @@ img {
     background-clip: text;
     color: transparent;
     transform: translateY(-25px);
-    max-width: 75%;
+    max-width: 73%;
     margin: 0 auto;
     
 }

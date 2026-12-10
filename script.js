@@ -96,7 +96,7 @@ const myQuestions = [
         answers: {
             A: "Saruman",
             B: "Sauron",
-            C: "Gollum",
+            C: "Sméagol",
             D: "Shelob",
         },
         correctAnswer: "B",
@@ -263,6 +263,7 @@ function resetScore(){
     scoreContainer.classList.add("hide");
     resultBtn.textContent = "Se resultat";
     resultBtn.style.backgroundColor = "";
+    resultBtn.style.cursor = "pointer";
 }
 
 //---------------------------------8. Hantera och kontrollera svar ------------------------------
@@ -311,7 +312,7 @@ function checkAnswers() {
 }
 
 function checkInput() {
-    let result = inputAnswer.value.trim().toLowerCase();
+    const result = inputAnswer.value.trim().toLowerCase();
 
     if (result.length > 0) {
         nextBtn.disabled = false;
@@ -338,7 +339,7 @@ function checkTextAnswer(){
         return;
     }
 
-    let result = inputAnswer.value.trim().toLowerCase();
+    const result = inputAnswer.value.trim().toLowerCase();
     const correct = myQuestions[currentQuestionIndex].correctAnswer;
     let resultMessage = "";
     let resultColor = "";
@@ -382,6 +383,7 @@ function disableAnswerButtons() {
 
     answerElements.forEach(button => {
         button.disabled = true;
+        button.style.cursor = "default";
     });
 }
 
@@ -405,6 +407,7 @@ function clearStatusClass(button) {
 // Funktionen visar resultatet genom att ta bort hide-klassen från resultatelementet.
 // När användaren klickar på resultatknappen visas en text som anpassas efter hur många poäng användaren fått.
 function showScore(){
+    
     scoreContainer.classList.remove("hide");
 
     const scoreMessage = `Du fick ${score} rätt av ${maxScore} möjliga!`;
@@ -421,6 +424,7 @@ function showScore(){
            resultBtn.style.backgroundColor = "red"; 
         }
         resultBtn.textContent = resultMessage + scoreMessage;
+        resultBtn.style.cursor = "default";
 }
 
 resultBtn.addEventListener("click", showScore);
