@@ -185,6 +185,11 @@ img {
             linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)),
             url("images/background-1.jpg");
     }
+    
+    .container {
+        height: 95vh;
+    }
+
     #title {
         font-size: 2.5rem;
     }
@@ -204,11 +209,16 @@ img {
 
     .container > img {
         padding-bottom: 0;
+        max-height: 90%;
+    }
+
+    .start-btn {
+        transform: translateY(-20px);
     }
 
     .start-btn, .next-btn {
         font-size: 1rem;
-        padding: 12px 15px;
+        padding: 8px 10px;
     }
 
      .btn {
