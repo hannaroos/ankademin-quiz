@@ -152,6 +152,7 @@ let score = 0;
 
 title.classList.remove("hide");
 image.src = "images/shire.jpg";
+nextBtn.classList.add("hide");
 
 //Kan ändra till dark mode med knappen:
 function changeToDarkMode(){
@@ -167,10 +168,11 @@ startBtn.addEventListener("click", startQuiz)
 
 //När man klickar på nästa fråga:
 nextBtn.addEventListener("click", () => {
-    nextBtn.disabled = true;
 
     if (currentQuestionIndex !==4) {
         checkAnswers();
+    } else {
+        checkTextAnswer();
     }
     setTimeout(() => {
         currentQuestionIndex++; //adderar en så att det blir nästa index (nästa fråga i arrayen)
@@ -186,6 +188,7 @@ function startQuiz(){
     title.classList.add("hide");
     image.classList.add("hide");
     startBtn.classList.add("hide"); //När Börja quiz-knappen har klickats på ska knappen försvinna. 
+    nextBtn.classList.remove("hide");
     questionContainer.classList.remove("hide"); //Efteråt ska frågorna visas och eftersom det är en hide-klass redan runt frågorna med display:none ska klassen 
     //försvinna när quizet startas så frågorna kan visas.  
     resetScore();
@@ -193,7 +196,7 @@ function startQuiz(){
 }
 
 function nextQuestion(){
-    nextBtn.disabled = false;
+    nextBtn.disabled = true;
     resetState();
     showQuestion(); //hämtar och visar rätt fråga från min array. 
 }
@@ -224,13 +227,7 @@ function showQuestion() {
             button.classList.add("btn");
             //dataset gör det möjligt att spara egen information direkt på ett HTML-element genom JavaScript:
             button.dataset.answer = letter; //Sparar bokstaven för svarsalternativet som ett data-attribut på knappen så att jag kan komma åt informationen senare. Data-attribut låter mig spara information på HTML som jag sedan kan använda i min kod.
-            
-            //Efter att ha sparat letter med dataset vill jag koppla informationen om rätt svar till själva knappen. Detta sker på två sätt.
-            //1. Kontrollerar att correctAnswer är samma som letter, gäller för frågor med ett rätt svar.
-            //2. Använder include till de frågor där de rätta svaren är flera och är därför en array, kontrollerar om correctAnswer innehåller letter.
-            if (currentQuestion.correctAnswer === letter || currentQuestion.correctAnswer.includes(letter)) {
-                button.dataset.correctAnswer = currentQuestion.correctAnswer; //sparar informationen om vilket svar som är rätt direkt på knappen.
-            }           
+            // dataset gör att jag kan spara egen information på HTML-elementet (knappen) utan att behöva visa informationen för användaren.         
 
             button.addEventListener("click", selectAnswer);
             answerBtns.appendChild(button);
@@ -245,7 +242,6 @@ function showTextAnswer() {
 //---------------------------------7. Återställ quizet ------------------------------
 
 function resetState(){
-    nextBtn.classList.add("hide");
     //tar bort knapparna
     while (answerBtns.firstChild) { //Ny loop, om det finns ett barn (firstChild) i answerBtn vill vi ta bort dem. 
         answerBtns.removeChild(answerBtns.firstChild);
@@ -286,11 +282,12 @@ function selectAnswer(e){
     }
 
     if (myQuestions.length > currentQuestionIndex + 1) {
-        nextBtn.classList.remove("hide");
+        nextBtn.disabled = false;
     } else {
         disableAnswerButtons();
         checkAnswers();
         startBtn.textContent = "Börja om";
+        nextBtn.classList.add("hide");
         startBtn.classList.remove("hide");
         scoreContainer.classList.remove("hide");
     }
@@ -309,46 +306,66 @@ function checkAnswers() {
         // Kontrollerar om användaren har valt rätt svar och lägger i så fall till poäng i quizet:
         if (selected && correct) {
             score++;
-            console.log(score);
         };
     });
 }
 
+function checkInput() {
+    let result = inputAnswer.value.trim().toLowerCase();
+
+    if (result.length > 0) {
+        nextBtn.disabled = false;
+    } else {
+        nextBtn.disabled = true;
+    }
+    
+}
+
+inputAnswer.addEventListener("input", checkInput);
+
 // Funktionen kontrollerar användarens fritextsvar på fråga 5.
 // Svaret jämförs med det korrekta svaret utan att ta hänsyn till stora och små bokstäver.
 // Beroende på om svaret är rätt eller fel visas feedback och poängen uppdateras.
-// Slutligen inaktiveras textfältet och nästa-knappen visas igen.
-function checkTextAnswer(e){   
+// Slutligen inaktiveras textfältet så att användaren inte kan ändra sitt svar.
+function checkTextAnswer(){   
 
     //kontrollerar att om det inte handlar om fråga 5 ska koden inte köras:
     if (currentQuestionIndex !==4) {
         return;
     }
 
+    if (inputAnswer.disabled) {
+        return;
+    }
+
+    let result = inputAnswer.value.trim().toLowerCase();
+    const correct = myQuestions[currentQuestionIndex].correctAnswer;
+    let resultMessage = "";
+    let resultColor = "";
+                
+    if (result === correct) {
+        score++;
+        resultMessage = "Rätt svar!"
+        resultColor = "green";
+    } else {
+        resultMessage = `Fel svar! Rätt svar är ${correct}.`
+        resultColor = "red";
+    }
+    answerFeedback.textContent = resultMessage;
+    answerFeedback.style.color = resultColor;
+    inputAnswer.disabled = true;
+    
+}
+
+function pressEnter(e){
     if (e.key === "Enter") {
         e.preventDefault();
-        const correct = myQuestions[currentQuestionIndex].correctAnswer;
-        let result = inputAnswer.value.trim().toLowerCase();
-        let resultMessage = "";
-        let resultColor = "";
-                
-        if (result === correct) {
-            score++;
-            resultMessage = "Rätt svar!"
-            resultColor = "green";
-        } else {
-            resultMessage = `Fel svar! Rätt svar är ${correct}.`
-            resultColor = "red";
-        }
-        answerFeedback.textContent = resultMessage;
-        answerFeedback.style.color = resultColor;
-        inputAnswer.disabled = true;
-        nextBtn.classList.remove("hide");
+        checkTextAnswer();
     }
 }
 
-// Lyssnar efter tangenttryckningar i textfältet och kör checkTextAnswer när användaren trycker på en tangent.
-inputAnswer.addEventListener("keydown", checkTextAnswer);
+// Lyssnar efter Enter i textfältet och kör checkTextAnswer.
+inputAnswer.addEventListener("keydown", pressEnter);
 
 //---------------------------------9. Hjälpfunktioner ------------------------------
 
