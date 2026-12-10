@@ -227,26 +227,30 @@ img {
 
 @media screen and (max-width: 500px) {
     body {
-        display: flex;
         flex-direction: column;
-        height: auto;
+        align-items: center;
+        justify-content: flex-start;
         min-height: 100vh;
         min-height: 100dvh;
-        padding: 20px; 
+        padding: 12px;
+        gap: 12px;
         background-size: cover;
         background-repeat: no-repeat;
     }
 
-    audio{
+    audio {
         position: static;
-        align-self: flex-end;
-        padding-top: 20px;
+        align-self: center;
+        width: min(100%, 320px);
     }
 
     .container {
-        width: 95%;
-        max-width: 95%;
-        margin-top: 20px;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        max-height: none;
+        margin: 20px 0 0;
+        padding: 12px;
     }
 
     #title {
@@ -255,25 +259,23 @@ img {
 
     #question {
         max-width: 95%;
-        font-size: 1rem;
+        font-size: 1.1rem;
         transform: none;
     }
 
     .btn {
-        font-size: 0.7rem;
+        font-size: 0.9rem;
     }
 
     #dark-mode-btn {
-        padding: 5px;
+        padding: 8px;
     }
 
-    /* Startbild */
     .container > img {
         max-width: 100%;
         max-height: 200px;
     }
 
-    /* Frågebilder */
     #question-image img {
         max-width: 100%;
         max-height: 200px;
@@ -281,16 +283,32 @@ img {
 
     .btn-grid {
         grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .btn-grid .btn {
+        min-height: 44px;
     }
 
     .start-btn, .next-btn {
         font-size: 1rem;
-        padding: 12px 15px;
+        padding: 7px 10px;
     }
 
     #input-answer {
+        width: 100%;
         max-width: 100%;
+        font-size: 16px;
         transform: none;
+    }
+
+    #answer-feedback {
+        transform: none;
+        text-align: center;
+    }
+
+    .controls {
+        gap: 8px;
     }
 
 }
