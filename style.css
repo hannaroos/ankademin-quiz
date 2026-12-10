@@ -7,13 +7,15 @@ body {
     padding: 0;
     margin: 0;
     display: flex;
-    width: 100vw; /*Sätter bredden till 100 view width*/
-    height: 100vh; /*Sätter höjden till 100 view height*/
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
     justify-content: center;
     align-items: center;
-    background-image: 
-        linear-gradient(rgba(0, 0, 0, 0.5)), 
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5)),
         url("images/background-1.jpg");
+    background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
     
@@ -26,7 +28,7 @@ audio {
 }
 
 .container {
-    width: 1000px;
+    width: 900px;
     max-width: 80%;
     border-radius: 10px;
     background-color: white;
@@ -47,6 +49,7 @@ audio {
 img {
     justify-self: center;
     padding-bottom: 20px;
+    max-height: 90%;
     
 }
 
@@ -166,16 +169,63 @@ img {
     transform: translateY(-25px);
 }
 
-/* Media queries - mobil */
+/* Media query medium */
+@media screen and (max-width: 1550px) {
+    
+    body {
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)),
+            url("images/background-1.jpg");
+    }
+    #title {
+        font-size: 2.5rem;
+    }
 
-@media (max-width: 500px) {
+    img {
+        max-height: 90%;
+    }
+
+    #question-image {
+        padding: 0;
+    }
+
+    #question-image img {
+        max-width: 100%;
+        max-height: 350px;
+    }
+
+    .container > img {
+        padding-bottom: 0;
+    }
+
+    .start-btn, .next-btn {
+        font-size: 1rem;
+        padding: 12px 15px;
+    }
+
+     .btn {
+        font-size: 1rem;
+    }
+
+     #question {
+        max-width: 95%;
+        font-size: 1.5rem;
+        transform: none;
+    }
+
+}
+
+/* Media query - mobil */
+
+@media screen and (max-width: 500px) {
     body {
         display: flex;
         flex-direction: column;
         height: auto;
-        padding: 20px;       
-        align-items: flex-start;
-        background-size: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 20px; 
+        background-size: cover;
         background-repeat: no-repeat;
     }
 
